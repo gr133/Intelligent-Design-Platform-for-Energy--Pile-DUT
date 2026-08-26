@@ -76,9 +76,14 @@
 ------------
  # License
 [1] Tong C., Li X.l., Duanmu L., et al. Prediction of the temperature profiles for shallow ground in cold region and cold winter hot summer region of China[J]. Energy and Buildings, 2021:110946.
+
 [2] Li X.l., Tong C., Duanmu L., et al. Study of a U-tube heat exchanger using a shape-stabilized phase change backfill material[J]. Science and Technology for the Built Environment, 2017, 23(3):430-440. 
+
 [3] Tong C., Li X.l., Ge X.J., et al. A fast numerical approach for the horizontal ground heat exchanger[J]. Numerical Heat Transfer, Part A: Applications,2022, 82(1-2):8-30. 
+
 [4] Tong C, Li X, Ju H, et al. A hybrid numerical model for horizontal ground heat exchanger[J]. Renewable Energy, 2024, 230: 120825.
+
 [6] Ju H, Li X, Chang C, et al. Heating performance of PCM radiant floor coupled with horizontal ground source heat pump for single-family house in cold zones[J]. Renewable Energy, 2024, 235: 121306.
+
 [7] Ju H, Li X. Multi-objective optimization of phase change material radiant floor coupled ground source heat pump under future climate scenarios[J]. Energy, 2025: 137338.
 
