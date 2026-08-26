@@ -10,7 +10,10 @@
 - **开发基于AI的只能设计平台**融合人工智能算法，实现优化设计的提升
 
 #  核心技术
-总体技术路线
+总体技术路线：
+<p align="center">
+ <img width="600"  alt="技术路线" src="https://github.com/user-attachments/assets/60b6e5ff-d10c-45db-8eb4-51226fab6a84" />
+</p>
 
 ## **能量桩换热解析模型**
 1. 基于半无限大介质传热理论，推导得到地温多谐波解析模型，本项目采用基于本地已有研究得到的地温二谐波模型。
@@ -29,7 +32,53 @@
 
 1. 物理约束条件设计：桩顶位移约束+换热流体流态约束+进出口水温约束
 
-1. 基于人工智能方法的优化流程设计：对本多变量联合优化问题，提出基于GBR和GA的优化搜索器。整体框架如图：<img width="457" height="711" alt="image" src="https://github.com/user-attachments/assets/fe362408-0bf6-4805-902f-52ea14cdc043" />
+1. 基于人工智能方法的优化流程设计：对本多变量联合优化问题，提出基于GBR和GA的优化搜索器。整体框架如图：
+<p align="center">
+   <img width="300" alt="Frame" src="https://github.com/user-attachments/assets/fe362408-0bf6-4805-902f-52ea14cdc043" />
+</p>
 
 
+#  平台开发
+计算程序主要使用python语言进行开发，按照模拟流程模块化编写，
+## 核心物理计算模块
+通过能量桩动态仿真主程序循环设计，实现了对动态热响应的逐步演化模拟，能够适应任意给定时间序列热负荷输入。
+<p align="center">
+<img height="400" alt="image" src="https://github.com/user-attachments/assets/a11faf98-8160-48c0-b54a-c7edfa371e63" />
+</p>
+
+## 加速计算算法
+快速评估+智能优化
+1. **核函数模块加速实现**：向量化结构重构+Numba JIT 编译优化+多任务并行调度（Joblib）
+2. **主程序循环优化**：核函数预计算+np.dot()卷积向量化
+## streamlit 客户端搭建
+实时计算+可视化展示
+基于 Streamlit 框架的能量桩智能设计平台采用分层架构设计包含用户界面层、计算引擎层和数据管理层。
+<p align="center">
+<img width="600"  alt="image" src="https://github.com/user-attachments/assets/a8f1dcac-9558-4834-bf3f-b6073efd2810" />
+</p>
+
+#  效果展示
+1. **用户导航**：三项功能选择
+<p align="center">
+<img width="600"  alt="image" src="https://github.com/user-attachments/assets/65535159-c930-428a-bdfb-bea3c29465da" />
+</p>
+
+2. **参数输入组件**：侧边栏和主界面相结合直观隔离，并集成预设数据。
+<p align="center">
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/052eb810-80c1-4dd7-a086-9f56a7fa2962" />
+</p>
+
+3. **结果可视化**：支持时间轴缩放与关键点标记。
+<p align="center">
+  <img width="500"  alt="image" src="https://github.com/user-attachments/assets/05a5b92f-77fb-4d02-85e4-75ae39734268" />
+</p>
+
+------------
+ # License
+[1] Tong C., Li X.l., Duanmu L., et al. Prediction of the temperature profiles for shallow ground in cold region and cold winter hot summer region of China[J]. Energy and Buildings, 2021:110946.
+[2] Li X.l., Tong C., Duanmu L., et al. Study of a U-tube heat exchanger using a shape-stabilized phase change backfill material[J]. Science and Technology for the Built Environment, 2017, 23(3):430-440. 
+[3] Tong C., Li X.l., Ge X.J., et al. A fast numerical approach for the horizontal ground heat exchanger[J]. Numerical Heat Transfer, Part A: Applications,2022, 82(1-2):8-30. 
+[4] Tong C, Li X, Ju H, et al. A hybrid numerical model for horizontal ground heat exchanger[J]. Renewable Energy, 2024, 230: 120825.
+[6] Ju H, Li X, Chang C, et al. Heating performance of PCM radiant floor coupled with horizontal ground source heat pump for single-family house in cold zones[J]. Renewable Energy, 2024, 235: 121306.
+[7] Ju H, Li X. Multi-objective optimization of phase change material radiant floor coupled ground source heat pump under future climate scenarios[J]. Energy, 2025: 137338.
 
